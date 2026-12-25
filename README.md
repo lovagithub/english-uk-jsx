@@ -1,16 +1,39 @@
-# React + Vite
+# English Learning App with AI Feedback
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React web application that helps A2–B1 English students practise answering questions in English. The student writes an answer, and the app sends it to Google's Gemini AI through a REST API call. The AI checks whether the answer means the right thing, ignoring small grammar mistakes, and returns simple, encouraging feedback: a short explanation in Swedish and a corrected example answer in English.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Presents English practice questions for A2–B1 learners
+- Sends the student's answer to the Gemini 2.5 Flash model via REST API (`fetch`, POST, JSON)
+- The AI acts as an English teacher: it judges meaning, not perfect grammar
+- Feedback format: Correct yes/no, explanation in Swedish, correction in English
+- Handles API errors gracefully with user-friendly messages
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 with React Router
+- Vite
+- JavaScript (JSX), CSS
+- Google Gemini API (`generativelanguage.googleapis.com`, model `gemini-2.5-flash`)
+- Lucide React icons
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+src/
+  components/   reusable UI components
+  pages/        routed pages
+  data/         questions and course data
+  services/     geminiService.js – AI integration
+  App.jsx       application entry
+
+## How to run
+
+1. Clone the repository
+2. Install dependencies: `npm install`
+3. Create a `.env` file with your Gemini API key: VITE_GEMINI_API_KEY=your_key_here
+4. Start the dev server: `npm run dev`
+
+## About
+
+Built by Lova Juhlin as a personal project combining web development with AI integration. The goal was to give language students instant, kind feedback on meaning, the way a teacher would, instead of marking every small mistake wrong.
